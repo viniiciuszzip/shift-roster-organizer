@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shift Roster Organizer</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header>
+    <h1>🗓️ Shift Roster Organizer <small>Sistema de Gestão de Escala de Turnos</small></h1>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>Novo funcionário</h2>
+      <form id="formFuncionario">
+        <input type="text" id="nome" placeholder="Nome" required>
+        <input type="text" id="cargo" placeholder="Cargo">
+        <select id="regime" required></select>
+        <button type="submit">Cadastrar</button>
+        <button type="button" id="btnLimpar" class="secundario">Limpar todos os dados</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Calendário</h2>
+      <div class="barra">
+        <label>Mês: <input type="month" id="mes"></label>
+        <label>Turno a alocar: <select id="turno"></select></label>
+        <span class="dica">Células cinza (bloqueadas) violam as regras para o turno escolhido; passe o mouse para ver o motivo. Clique numa vazia para alocar e numa preenchida para remover.</span>
+      </div>
+
+      <div id="mensagem" class="mensagem"></div>
+
+      <div class="tabela-wrap">
+        <table id="matriz"></table>
+      </div>
+      <h3>Resumo do mês</h3>
+      <table id="resumo"></table>
+    </section>
+  </main>
+
+  <script src="js/regras.js"></script>
+  <script src="js/dados.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
